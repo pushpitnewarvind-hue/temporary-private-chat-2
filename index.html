@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Private Temporary Chat</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand"><span class="brand-icon">✦</span><div><h1>Private Chat</h1><p>Temporary · Two people only</p></div></div>
+      <span class="live"><i></i> LIVE</span>
+    </header>
+
+    <section id="home" class="panel">
+      <div class="hero-icon">◌</div>
+      <h2>A private space for two</h2>
+      <p class="muted">Create a room and share its link with one person. Messages stay in temporary memory only.</p>
+      <button id="createBtn" class="primary">Create a private chat <span>→</span></button>
+      <div class="or"><span>OR JOIN A ROOM</span></div>
+      <div class="join-row"><input id="roomInput" placeholder="Paste room link or room code" autocomplete="off"><button id="joinBtn" class="secondary">Join</button></div>
+      <p id="homeError" class="error"></p>
+      <div class="notice"><b>Temporary by design</b><br>Refreshing or leaving the page resets the room for both people. Once reset, messages cannot be recovered.</div>
+    </section>
+
+    <section id="waiting" class="panel hidden">
+      <div class="hero-icon">↗</div><h2>Your room is ready</h2>
+      <p class="muted">Send this private link to the other person.</p>
+      <div class="share"><input id="shareLink" readonly><button id="copyBtn" class="secondary">Copy</button></div>
+      <div class="waiting"><span class="pulse"></span><div><b>Waiting for the other person…</b><small>Keep this page open</small></div></div>
+      <button id="cancelBtn" class="quiet">Cancel room</button>
+      <p id="waitError" class="error"></p>
+    </section>
+
+    <section id="chat" class="panel chat-panel hidden">
+      <div class="chat-head"><div><h2>Private conversation</h2><p id="presence" class="muted">Connecting…</p></div><span class="lock">⌑ Private</span></div>
+      <div id="messages" class="messages"><div class="empty">You’re connected. Say hello 👋</div></div>
+      <form id="sendForm" class="composer"><input id="messageInput" maxlength="4000" placeholder="Write a message…" autocomplete="off"><button class="send" aria-label="Send">➤</button></form>
+      <p class="footnote">Refreshing or closing either participant’s page clears this chat for both.</p>
+    </section>
+    <footer>Messages are not saved to a permanent database.</footer>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
